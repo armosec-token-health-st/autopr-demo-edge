@@ -1,0 +1,13 @@
+name: Anchors
+on: workflow_dispatch
+permissions: {}
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    steps:
+      - &hello
+        run: echo hello
+  two:
+    runs-on: ubuntu-latest
+    steps:
+      - *hello

@@ -1,0 +1,9 @@
+name: Called
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "called"

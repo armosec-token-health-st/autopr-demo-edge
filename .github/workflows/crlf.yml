@@ -1,0 +1,8 @@
+name: Windows line ends
+on: [push, workflow_dispatch]
+permissions: {}
+jobs:
+  crlf:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo crlf

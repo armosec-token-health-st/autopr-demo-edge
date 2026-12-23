@@ -1,0 +1,21 @@
+name: Caller
+on: [push, workflow_dispatch]
+permissions: {}
+jobs:
+  call:
+    uses: ./.github/workflows/called.yml
+    secrets: inherit
+  flow: {runs-on: ubuntu-latest, steps: [{run: echo flow}]}
+  container:
+    runs-on: ubuntu-latest
+    container: node:22-bookworm-slim
+    steps:   # a comment after the key
+
+      # and one before the first step
+      - name: "quoted: name"
+        run: node --version
+  hosted-elsewhere:
+    if: false
+    runs-on: [self-hosted, linux]
+    steps:
+      - run: echo never
