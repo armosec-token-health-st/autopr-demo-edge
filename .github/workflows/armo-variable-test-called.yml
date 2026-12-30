@@ -1,0 +1,11 @@
+name: variable test, called
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          VALUE: ${{ vars.ARMO_VARIABLE_TEST }}
+        run: echo "RESULT called-workflow actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME repository=$GITHUB_REPOSITORY value=[$VALUE]"
